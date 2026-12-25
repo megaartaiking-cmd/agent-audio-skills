@@ -115,6 +115,14 @@ Yes — copy `skills/audio-edit/` as a template, write a SKILL.md with a clear n
 
 Issues and pull requests are welcome. Keep skills small, one job per skill, with a tested command in `tools/audiotool.py`. Please do not add dependencies — stdlib only.
 
+## Troubleshooting
+
+- **`check` fails:** ffmpeg is probably not installed yet. Install it with `winget install ffmpeg` (Windows), `brew install ffmpeg` (macOS), or `sudo apt install ffmpeg` (Linux), then run `python tools/audiotool.py check` again.
+- **Trim starts a little early or late:** the default `trim` is a fast copy, so add `--reencode` for a frame-accurate cut, for example `python tools/audiotool.py trim podcast.mp3 clip.mp3 --start 30 --end 90 --reencode`.
+- **Output still sounds too quiet:** run `python tools/audiotool.py normalize quiet.mp3 loud.mp3` to bring it up to the -16 LUFS podcast level.
+- **Extracted audio is missing:** check the input really has a soundtrack, then retry `python tools/audiotool.py extract video.mp4 audio.mp3` and look for the reported output path.
+- **Keep the original:** always write to a new output file such as `clip.mp3`, never over `podcast.mp3`, so you can redo the edit if the times were wrong.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
